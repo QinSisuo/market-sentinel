@@ -1,0 +1,25 @@
+
+task:
+  interval_seconds: 30        # scan loop
+  cooldown_minutes: 3         # per user/symbol/pattern
+
+markets:
+  timezone:
+    cn: Asia/Shanghai
+    us: America/New_York
+    hk: Asia/Hong_Kong
+    crypto: America/New_York
+    default: America/New_York
+
+routes:
+  crypto:
+    matcher: ["*-USD", "*USDT", "BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "ADA"]
+    fetcher: binance
+  stock:
+    matcher: ["*"]
+    fetcher: yahoo
+
+thresholds:
+  spike_up_1m: 0.001          # +0.1%
+  spike_down_1m: -0.001       # -0.1%
+  enable_hammer_1m: false
